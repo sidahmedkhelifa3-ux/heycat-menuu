@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HEY CAT Coffee Shop — Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  /* ════════════════════════════════════════════
+     ORIGINAL DESIGN — UNCHANGED
+  ════════════════════════════════════════════ */
+  :root {
+    --bg-deep: #0e0b08;
+    --bg-card: #161210;
+    --bg-hover: #1e1915;
+    --gold: #c8a96e;
+    --gold-light: #e2c896;
+    --gold-dim: #8a6f42;
+    --cream: #f5ede0;
+    --cream-dim: #b5a898;
+    --brown: #6b3f1e;
+    --brown-light: #9c5f33;
+    --border: rgba(200, 169, 110, 0.18);
+    --border-hover: rgba(200, 169, 110, 0.45);
+    --shadow: 0 8px 40px rgba(0,0,0,0.6);
+    --glow: 0 0 30px rgba(200,169,110,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg-deep);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  .social-float {
+    position: fixed;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 900;
+  }
+
+  .social-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(22,18,16,0.92);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--gold);
+    font-size: 17px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  .social-btn:hover {
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(200,169,110,0.3), 0 4px 20px rgba(0,0,0,0.4);
+    transform: scale(1.1);
+    background: rgba(200,169,110,0.1);
+  }
+
+  .social-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 320px;
+    background: linear-gradient(165deg, #1a1108 0%, #0e0b08 55%, #1a1205 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px 40px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(200,169,110,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(107,63,30,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-cat {
+    position: absolute; right: 20px; bottom: 10px;
+    opacity: 0.18; width: 110px;
+  }
+
+  .hero-cat-left {
+    position: absolute; left: 10px; top: 20px;
+    opacity: 0.12; width: 70px; transform: scaleX(-1);
+  }
+
+  .logo-area {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    position: relative; z-index: 2; animation: fadeDown 0.8s ease both;
+  }
+
+  .logo-paw { width: 46px; height: 46px; margin-bottom: 2px; }
+
+  .logo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 8vw, 42px);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+    text-shadow: 0 0 40px rgba(200,169,110,0.4);
+    line-height: 1;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold-dim), var(--gold-light), var(--gold));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+  }
+
+  .logo-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px; font-weight: 300; letter-spacing: 0.35em;
+    color: var(--cream-dim); text-transform: uppercase;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px; font-style: italic; color: var(--gold-dim);
+    margin-top: 16px; letter-spacing: 0.05em;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.9s ease 0.2s both;
+  }
+
+  .search-wrap {
+    padding: 0 20px 28px;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+
+  .search-inner { position: relative; max-width: 480px; margin: 0 auto; }
+
+  .search-icon {
+    position: absolute; left: 16px; top: 50%;
+    transform: translateY(-50%); color: var(--gold-dim); font-size: 16px;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 13px 16px 13px 44px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+  }
+
+  .search-input::placeholder { color: var(--cream-dim); }
+  .search-input:focus {
+    border-color: var(--gold-dim);
+    box-shadow: 0 0 20px rgba(200,169,110,0.15);
+    background: rgba(255,255,255,0.06);
+  }
+
+  .nav-pills {
+    display: flex; gap: 10px; padding: 0 20px 28px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    animation: fadeUp 0.8s ease 0.35s both;
+  }
+  .nav-pills::-webkit-scrollbar { display: none; }
+
+  .pill {
+    flex-shrink: 0; padding: 8px 18px; border-radius: 50px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; cursor: pointer;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--cream-dim); transition: all 0.25s ease; white-space: nowrap;
+  }
+  .pill:hover, .pill.active {
+    background: var(--gold); color: var(--bg-deep);
+    border-color: var(--gold); box-shadow: 0 4px 20px rgba(200,169,110,0.35);
+  }
+
+  .main { padding: 0 16px 120px; max-width: 600px; margin: 0 auto; }
+
+  .category { margin-bottom: 48px; animation: fadeUp 0.7s ease both; }
+
+  .cat-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 18px; padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cat-icon {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(200,169,110,0.15), rgba(107,63,30,0.2));
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+
+  .cat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: var(--gold-light); letter-spacing: 0.03em;
+  }
+
+  .cat-count {
+    margin-left: auto; font-size: 11px; color: var(--cream-dim);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid var(--border); padding: 3px 10px; border-radius: 50px;
+  }
+
+  .item-card {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 18px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; margin-bottom: 10px;
+    transition: all 0.3s ease; cursor: default;
+    position: relative; overflow: hidden;
+  }
+
+  .item-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(to bottom, var(--gold), var(--brown-light));
+    opacity: 0; transition: opacity 0.3s ease; border-radius: 0 2px 2px 0;
+  }
+
+  .item-card:hover {
+    border-color: var(--border-hover); background: var(--bg-hover);
+    box-shadow: var(--glow), var(--shadow); transform: translateX(4px);
+  }
+  .item-card:hover::before { opacity: 1; }
+
+  .item-left { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+
+  .item-name { font-family: 'Jost', sans-serif; font-size: 15px; font-weight: 500; color: var(--cream); letter-spacing: 0.02em; }
+  .item-desc { font-size: 12px; color: var(--cream-dim); font-weight: 300; letter-spacing: 0.02em; }
+
+  .item-price {
+    font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700;
+    color: var(--gold); white-space: nowrap; margin-left: 14px;
+  }
+  .item-price span { font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 400; color: var(--gold-dim); margin-left: 2px; }
+
+  .for-cats-card {
+    background: linear-gradient(135deg, #1a1108, #1e150a);
+    border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 20px; padding: 30px 24px; text-align: center;
+    position: relative; overflow: hidden; margin-bottom: 10px;
+  }
+  .for-cats-card::before {
+    content: ''; position: absolute; top: -30px; left: 50%;
+    transform: translateX(-50%); width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(200,169,110,0.1) 0%, transparent 70%);
+  }
+  .for-cats-emoji { font-size: 48px; display: block; margin-bottom: 14px; position: relative; z-index: 1; animation: float 3s ease-in-out infinite; }
+  .for-cats-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--gold-light); margin-bottom: 10px; position: relative; z-index: 1; }
+  .for-cats-text { font-size: 14px; color: var(--cream-dim); line-height: 1.6; position: relative; z-index: 1; }
+
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .option-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 6px; transition: all 0.3s ease;
+  }
+  .option-card:hover { border-color: var(--border-hover); background: var(--bg-hover); box-shadow: var(--glow); }
+  .option-name { font-size: 13px; font-weight: 500; color: var(--cream); }
+  .option-price { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--gold); }
+
+  .divider { display: flex; align-items: center; gap: 12px; margin: 8px 0 32px; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--border), transparent); }
+  .divider-paw { font-size: 14px; opacity: 0.5; }
+
+  .footer { text-align: center; padding: 40px 20px 30px; border-top: 1px solid var(--border); }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 900; color: var(--gold-dim); letter-spacing: 0.15em; margin-bottom: 8px; }
+  .footer-text { font-size: 12px; color: var(--cream-dim); letter-spacing: 0.05em; line-height: 1.8; }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+
+  .hidden-item { display: none !important; }
+  .no-results { text-align: center; color: var(--cream-dim); padding: 30px; font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 18px; }
+
+  .category:nth-child(1) { animation-delay: 0.1s; }
+  .category:nth-child(2) { animation-delay: 0.2s; }
+  .category:nth-child(3) { animation-delay: 0.3s; }
+  .category:nth-child(4) { animation-delay: 0.4s; }
+  .category:nth-child(5) { animation-delay: 0.5s; }
+
+  .salted-note {
+    background: rgba(200,169,110,0.07); border: 1px dashed rgba(200,169,110,0.25);
+    border-radius: 12px; padding: 12px 16px; font-size: 12px; color: var(--gold-dim);
+    text-align: center; margin-top: 6px; font-style: italic; letter-spacing: 0.03em;
+  }
+
+  /* ════════════════════════════════════════════
+     ORDERING SYSTEM — NEW ADDITIONS ONLY
+  ════════════════════════════════════════════ */
+
+  /* Add to Cart button — sits below item info, doesn't break layout */
+  .item-card { flex-wrap: wrap; }
+
+  .add-to-cart-btn {
+    margin-top: 10px;
+    width: 100%;
+    padding: 8px 0;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--gold);
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .add-to-cart-btn:hover, .add-to-cart-btn:active {
+    background: rgba(200,169,110,0.12);
+    border-color: var(--gold);
+    box-shadow: 0 0 16px rgba(200,169,110,0.2);
+  }
+
+  .add-to-cart-btn.added {
+    background: rgba(200,169,110,0.18);
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  /* Option cards — add button below */
+  .option-card { position: relative; }
+  .option-card .add-to-cart-btn { margin-top: 8px; font-size: 11px; padding: 6px 0; }
+
+  /* ── FLOATING CART BUTTON ── */
+  .cart-float {
+    position: fixed;
+    bottom: 28px;
+    right: 20px;
+    z-index: 950;
+    display: none;
+  }
+
+  .cart-float.visible { display: flex; }
+
+  .cart-fab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #c8a96e, #9c5f33);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(200,169,110,0.4), 0 4px 16px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+    animation: cartPop 0.4s ease;
+  }
+
+  .cart-fab:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 40px rgba(200,169,110,0.5), 0 4px 16px rgba(0,0,0,0.5);
+  }
+
+  .cart-fab-icon { font-size: 20px; }
+  .cart-fab-info { display: flex; flex-direction: column; align-items: flex-start; }
+  .cart-fab-count { font-family: 'Jost', sans-serif; font-size: 11px; color: rgba(14,11,8,0.8); font-weight: 500; letter-spacing: 0.05em; }
+  .cart-fab-total { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: #0e0b08; }
+
+  @keyframes cartPop { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes cartBounce { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.15); } }
+  .cart-fab.bounce { animation: cartBounce 0.35s ease; }
+
+  /* ── CART DRAWER ── */
+  .cart-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 1100;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(4px);
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-drawer {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    max-height: 85vh;
+    background: #161210;
+    border-top: 1px solid rgba(200,169,110,0.3);
+    border-radius: 24px 24px 0 0;
+    z-index: 1200;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.32,0.72,0,1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .cart-drawer.open { transform: translateY(0); }
+
+  .cart-handle {
+    width: 40px; height: 4px; border-radius: 4px;
+    background: rgba(200,169,110,0.3); margin: 14px auto 0;
+    flex-shrink: 0;
+  }
+
+  .cart-head {
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .cart-head-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700; color: var(--gold-light);
+  }
+
+  .cart-close {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    color: var(--cream-dim); font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+  }
+  .cart-close:hover { background: rgba(200,169,110,0.1); color: var(--gold); }
+
+  .cart-body { overflow-y: auto; flex: 1; padding: 16px 20px; }
+
+  .cart-empty {
+    text-align: center; padding: 50px 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-style: italic; color: var(--cream-dim);
+  }
+  .cart-empty-icon { font-size: 48px; display: block; margin-bottom: 14px; opacity: 0.5; }
+
+  .cart-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cart-item:last-child { border-bottom: none; }
+
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: 14px; font-weight: 500; color: var(--cream); margin-bottom: 2px; }
+  .cart-item-unit { font-size: 12px; color: var(--gold-dim); }
+
+  .qty-controls { display: flex; align-items: center; gap: 10px; }
+
+  .qty-btn {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: rgba(200,169,110,0.1);
+    border: 1px solid var(--border);
+    color: var(--gold); font-size: 18px; font-weight: 300;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease; line-height: 1;
+  }
+  .qty-btn:hover { background: rgba(200,169,110,0.2); border-color: var(--gold); }
+
+  .qty-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700; color: var(--cream);
+    min-width: 20px; text-align: center;
+  }
+
+  .cart-item-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700; color: var(--gold); white-space: nowrap;
+  }
+
+  .cart-footer {
+    padding: 16px 20px 24px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+    background: #161210;
+  }
+
+  .cart-total-row {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px;
+  }
+  .cart-total-label { font-size: 13px; color: var(--cream-dim); letter-spacing: 0.08em; text-transform: uppercase; }
+  .cart-total-amount { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--gold-light); }
+
+  .checkout-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #c8a96e, #9c5f33);
+    border: none;
+    border-radius: 14px;
+    color: #0e0b08;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 24px rgba(200,169,110,0.3);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .checkout-btn:hover { transform: scale(1.02); box-shadow: 0 8px 32px rgba(200,169,110,0.45); }
+  .checkout-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* ── CHECKOUT MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1400;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(6px);
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal-box {
+    background: #1a1612;
+    border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 24px;
+    width: 100%; max-width: 420px;
+    max-height: 90vh; overflow-y: auto;
+    padding: 28px 24px;
+    transform: scale(0.92) translateY(20px);
+    transition: transform 0.35s cubic-bezier(0.32,0.72,0,1);
+  }
+  .modal-overlay.open .modal-box { transform: scale(1) translateY(0); }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+  .modal-subtitle { font-size: 13px; color: var(--cream-dim); margin-bottom: 24px; }
+
+  .form-group { margin-bottom: 20px; }
+  .form-label { display: block; font-size: 12px; color: var(--gold-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+
+  .form-input {
+    width: 100%; padding: 13px 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border); border-radius: 12px;
+    color: var(--cream); font-family: 'Jost', sans-serif; font-size: 15px;
+    outline: none; transition: all 0.3s ease;
+  }
+  .form-input:focus { border-color: var(--gold-dim); box-shadow: 0 0 16px rgba(200,169,110,0.15); background: rgba(255,255,255,0.06); }
+  .form-input::placeholder { color: var(--cream-dim); }
+
+  .order-summary-box {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; margin-bottom: 20px;
+  }
+  .order-summary-title { font-size: 11px; color: var(--gold-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .order-summary-item { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(200,169,110,0.08); }
+  .order-summary-item:last-child { border-bottom: none; }
+  .order-summary-item-name { font-size: 13px; color: var(--cream); }
+  .order-summary-item-qty { font-size: 12px; color: var(--cream-dim); margin-left: 4px; }
+  .order-summary-item-price { font-size: 13px; color: var(--gold); font-weight: 500; }
+
+  .order-summary-total {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 12px; margin-top: 4px; border-top: 1px solid rgba(200,169,110,0.2);
+  }
+  .order-summary-total-label { font-size: 12px; color: var(--cream-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+  .order-summary-total-val { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--gold-light); }
+
+  .modal-actions { display: flex; gap: 12px; }
+
+  .modal-cancel {
+    flex: 1; padding: 14px;
+    background: transparent; border: 1px solid var(--border);
+    border-radius: 12px; color: var(--cream-dim);
+    font-family: 'Jost', sans-serif; font-size: 13px;
+    cursor: pointer; transition: all 0.2s ease;
+  }
+  .modal-cancel:hover { border-color: var(--gold-dim); color: var(--cream); }
+
+  .modal-confirm {
+    flex: 2; padding: 14px;
+    background: linear-gradient(135deg, #c8a96e, #9c5f33);
+    border: none; border-radius: 12px;
+    color: #0e0b08; font-family: 'Jost', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s ease;
+  }
+  .modal-confirm:hover { transform: scale(1.02); box-shadow: 0 6px 20px rgba(200,169,110,0.4); }
+  .modal-confirm:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  /* ── SUCCESS MODAL ── */
+  .success-box { text-align: center; padding: 10px 0; }
+  .success-icon { font-size: 56px; display: block; margin-bottom: 16px; animation: float 2s ease-in-out infinite; }
+  .success-title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--gold-light); margin-bottom: 8px; }
+  .success-text { font-size: 14px; color: var(--cream-dim); line-height: 1.7; margin-bottom: 20px; }
+  .success-order-id {
+    background: rgba(200,169,110,0.1); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 16px; margin-bottom: 24px;
+    font-family: 'Jost', sans-serif; font-size: 13px; color: var(--gold); letter-spacing: 0.05em;
+  }
+  .success-close {
+    width: 100%; padding: 14px;
+    background: linear-gradient(135deg, #c8a96e, #9c5f33);
+    border: none; border-radius: 12px; color: #0e0b08;
+    font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.3s ease;
+  }
+  .success-close:hover { transform: scale(1.02); }
+
+  /* Toast notification */
+  .toast {
+    position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: rgba(22,18,16,0.95); border: 1px solid rgba(200,169,110,0.4);
+    border-radius: 50px; padding: 10px 20px;
+    font-size: 13px; color: var(--gold); white-space: nowrap;
+    z-index: 2000; opacity: 0; pointer-events: none;
+    transition: all 0.3s ease; backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Firebase loading state */
+  .firebase-error {
+    background: rgba(180,60,60,0.1); border: 1px solid rgba(180,60,60,0.3);
+    border-radius: 10px; padding: 10px 16px; font-size: 12px; color: #e07070;
+    margin-top: 10px; display: none;
+  }
+
+  /* ════════════════════════════════════════════
+     MOBILE OPTIMIZATIONS — ADDED ONLY
+     (Desktop styles above are completely unchanged)
+  ════════════════════════════════════════════ */
+
+  /* ── MOST POPULAR SECTION ── */
+  .popular-section {
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s ease 0.05s both;
+  }
+  .popular-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, rgba(200,169,110,0.18), rgba(107,63,30,0.15));
+    border: 1px solid rgba(200,169,110,0.35);
+    border-radius: 50px; padding: 4px 12px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  /* ── STICKY MOBILE NAV ── */
+  .sticky-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+    background: rgba(14,11,8,0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0 10px;
+    display: none; /* shown via JS on mobile */
+  }
+  .sticky-nav-inner {
+    display: flex; gap: 8px; padding: 0 16px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .sticky-nav-inner::-webkit-scrollbar { display: none; }
+  .sticky-pill {
+    flex-shrink: 0; padding: 7px 14px; border-radius: 50px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; cursor: pointer; white-space: nowrap;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--cream-dim); transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 34px; display: flex; align-items: center; justify-content: center;
+  }
+  .sticky-pill.active, .sticky-pill:active {
+    background: var(--gold); color: var(--bg-deep);
+    border-color: var(--gold); box-shadow: 0 3px 12px rgba(200,169,110,0.35);
+  }
+
+  /* ── ADD-TO-CART VISUAL FEEDBACK ── */
+  @keyframes addPop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  .add-to-cart-btn.pop { animation: addPop 0.3s ease; }
+
+  /* ── CART BADGE ── */
+  .cart-fab-badge {
+    position: absolute; top: -6px; right: -6px;
+    background: #e07070; color: #fff;
+    font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 700;
+    width: 20px; height: 20px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--bg-deep);
+    display: none;
+  }
+
+  /* ════════ MEDIA QUERIES — MOBILE ONLY ════════ */
+
+  /* ── GLOBAL MOBILE BASE (≤ 768px) ── */
+  @media (max-width: 768px) {
+
+    /* Prevent horizontal scroll absolutely */
+    html, body { max-width: 100%; overflow-x: hidden; }
+
+    /* Social float — hide on mobile (clutters screen) */
+    .social-float { display: none; }
+
+    /* Hero — compact on mobile */
+    .hero {
+      min-height: auto;
+      padding: 44px 16px 32px;
+    }
+    .hero-cat { width: 80px; opacity: 0.14; bottom: 5px; right: 10px; }
+    .hero-cat-left { width: 50px; opacity: 0.09; }
+
+    .logo-paw { width: 38px; height: 38px; }
+
+    .hero-tagline {
+      font-size: 13px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* Search — full width, bigger tap area */
+    .search-wrap { padding: 20px 16px 18px; }
+    .search-input {
+      font-size: 16px; /* prevents iOS zoom on focus */
+      padding: 14px 16px 14px 46px;
+      border-radius: 12px;
+    }
+
+    /* Nav pills — hide (replaced by sticky nav on mobile) */
+    .nav-pills { display: none; }
+
+    /* Sticky nav — show on mobile */
+    .sticky-nav-wrap { display: block; }
+
+    /* Main content — full width, tighter padding */
+    .main {
+      padding: 16px 12px 140px;
+      max-width: 100%;
+    }
+
+    /* Category headers */
+    .cat-icon { width: 38px; height: 38px; font-size: 20px; border-radius: 12px; }
+    .cat-title { font-size: 20px; }
+
+    /* Item cards — bigger tap areas, better mobile layout */
+    .item-card {
+      padding: 14px 14px 12px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      align-items: flex-start;
+      gap: 0;
+    }
+
+    .item-left { padding-right: 8px; }
+
+    .item-name { font-size: 14px; line-height: 1.4; }
+    .item-desc { font-size: 11px; line-height: 1.4; margin-top: 2px; }
+
+    .item-price {
+      font-size: 15px;
+      margin-left: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Add-to-cart button — bigger, full width */
+    .add-to-cart-btn {
+      padding: 10px 0;
+      font-size: 11px;
+      border-radius: 9px;
+      margin-top: 10px;
+      min-height: 40px; /* accessibility: min touch target */
+    }
+
+    /* Options grid — single column on very small screens */
+    .options-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .option-card { padding: 12px 12px; border-radius: 12px; }
+    .option-name { font-size: 12px; }
+    .option-price { font-size: 14px; }
+    .option-card .add-to-cart-btn { min-height: 36px; font-size: 10px; }
+
+    /* For Cats card */
+    .for-cats-card { padding: 24px 16px; border-radius: 16px; }
+    .for-cats-emoji { font-size: 40px; }
+    .for-cats-title { font-size: 18px; }
+    .for-cats-text { font-size: 13px; }
+
+    /* Cart Float — mobile optimized */
+    .cart-float {
+      bottom: 20px;
+      right: 14px;
+    }
+    .cart-fab {
+      padding: 12px 18px;
+      gap: 8px;
+    }
+    .cart-fab-icon { font-size: 18px; }
+    .cart-fab-total { font-size: 14px; }
+    .cart-fab-count { font-size: 10px; }
+
+    /* Cart Drawer — full mobile optimization */
+    .cart-drawer {
+      max-height: 92vh;
+      border-radius: 20px 20px 0 0;
+    }
+    .cart-handle {
+      width: 36px; height: 4px;
+      margin: 12px auto 0;
+      cursor: pointer;
+    }
+    .cart-head {
+      padding: 12px 16px 12px;
+    }
+    .cart-head-title { font-size: 18px; }
+    .cart-close {
+      width: 38px; height: 38px; /* bigger tap target */
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    .cart-body { padding: 12px 16px; }
+    .cart-item {
+      padding: 12px 0;
+      gap: 10px;
+    }
+    .cart-item-name { font-size: 13px; }
+    .cart-item-unit { font-size: 11px; }
+    .qty-btn {
+      width: 36px; height: 36px; /* bigger for fingers */
+      border-radius: 10px;
+      font-size: 20px;
+    }
+    .qty-num { font-size: 15px; min-width: 24px; }
+    .cart-item-price { font-size: 14px; }
+
+    .cart-footer {
+      padding: 14px 16px 28px; /* extra bottom for safe area */
+    }
+    .cart-total-amount { font-size: 20px; }
+    .checkout-btn {
+      padding: 15px;
+      font-size: 13px;
+      border-radius: 12px;
+      min-height: 52px;
+    }
+
+    /* Toast — higher above cart button on mobile */
+    .toast {
+      bottom: 90px;
+      font-size: 12px;
+      padding: 9px 18px;
+      max-width: 88vw;
+      white-space: normal;
+      text-align: center;
+    }
+
+    /* Checkout Modal — full mobile */
+    .modal-overlay { padding: 12px; align-items: flex-end; }
+    .modal-box {
+      border-radius: 20px 20px 16px 16px;
+      padding: 22px 18px 28px;
+      max-height: 94vh;
+    }
+    .modal-title { font-size: 20px; }
+    .modal-subtitle { font-size: 12px; margin-bottom: 18px; }
+    .form-input {
+      font-size: 16px; /* prevent iOS zoom */
+      padding: 14px 14px;
+      border-radius: 10px;
+    }
+    .order-summary-box { padding: 14px; border-radius: 12px; }
+    .order-summary-item-name, .order-summary-item-price { font-size: 12px; }
+    .order-summary-total-val { font-size: 16px; }
+
+    .modal-actions { gap: 10px; }
+    .modal-cancel { padding: 13px; font-size: 12px; border-radius: 10px; min-height: 48px; }
+    .modal-confirm { padding: 13px; font-size: 12px; border-radius: 10px; min-height: 48px; }
+
+    /* Success box */
+    .success-icon { font-size: 48px; }
+    .success-title { font-size: 22px; }
+    .success-text { font-size: 13px; }
+    .success-close { min-height: 50px; font-size: 14px; }
+
+    /* Footer */
+    .footer { padding: 30px 16px 24px; }
+    .footer-logo { font-size: 18px; }
+    .footer-text { font-size: 11px; }
+
+    /* Divider */
+    .divider { margin: 4px 0 24px; }
+
+    /* Category spacing */
+    .category { margin-bottom: 36px; }
+    .cat-header { margin-bottom: 14px; padding-bottom: 12px; }
+  }
+
+  /* ── EXTRA SMALL (≤ 375px — iPhone SE, small Androids) ── */
+  @media (max-width: 375px) {
+    .hero { padding: 36px 12px 26px; }
+    .logo-title { font-size: clamp(26px, 9vw, 34px); }
+    .main { padding: 12px 10px 140px; }
+    .item-card { padding: 12px 12px 10px; }
+    .item-name { font-size: 13px; }
+    .options-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .cart-fab { padding: 11px 14px; gap: 7px; }
+    .cart-fab-total { font-size: 13px; }
+    .sticky-pill { font-size: 10px; padding: 7px 11px; }
+  }
+
+  /* ── 320px — smallest supported ── */
+  @media (max-width: 320px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .item-price { font-size: 13px; }
+    .cart-float { right: 10px; bottom: 16px; }
+  }
+
+  /* ── TABLET (768px) ── */
+  @media (min-width: 769px) {
+    /* Keep desktop exactly the same — social float visible */
+    .social-float { display: flex; }
+    .sticky-nav-wrap { display: none !important; }
+    .nav-pills { display: flex; }
+    .main { max-width: 600px; }
+  }
+
+  /* ── iOS SAFE AREA (notch / home indicator support) ── */
+  @supports (padding-bottom: env(safe-area-inset-bottom)) {
+    @media (max-width: 768px) {
+      .cart-footer { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+      .modal-box { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+      .cart-float { bottom: calc(20px + env(safe-area-inset-bottom)); }
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── SOCIAL FLOAT (ORIGINAL) ─── -->
+<div class="social-float">
+  <a href="https://www.instagram.com/heycat.dz/?__pwa=1" target="_blank" class="social-btn" title="Instagram">
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+  </a>
+  <a href="https://www.tiktok.com/@heycat.dz" target="_blank" class="social-btn" title="TikTok">
+    <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.19 8.19 0 004.78 1.52v-3.4a4.85 4.85 0 01-1.01-.12z"/></svg>
+  </a>
+  <a href="https://wa.me/213555152254" target="_blank" class="social-btn" title="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- ─── HERO (ORIGINAL) ─── -->
+<div class="hero">
+  <svg class="hero-cat-left" viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="50" cy="80" rx="35" ry="45" fill="#c8a96e"/>
+    <ellipse cx="50" cy="55" rx="28" ry="28" fill="#c8a96e"/>
+    <polygon points="25,35 18,10 35,28" fill="#c8a96e"/>
+    <polygon points="75,35 82,10 65,28" fill="#c8a96e"/>
+    <circle cx="40" cy="52" r="4" fill="#0e0b08"/>
+    <circle cx="60" cy="52" r="4" fill="#0e0b08"/>
+    <path d="M44 62 Q50 68 56 62" stroke="#0e0b08" stroke-width="2" fill="none"/>
+    <line x1="30" y1="58" x2="15" y2="54" stroke="#0e0b08" stroke-width="1.5"/>
+    <line x1="30" y1="62" x2="14" y2="62" stroke="#0e0b08" stroke-width="1.5"/>
+    <line x1="70" y1="58" x2="85" y2="54" stroke="#0e0b08" stroke-width="1.5"/>
+    <line x1="70" y1="62" x2="86" y2="62" stroke="#0e0b08" stroke-width="1.5"/>
+    <path d="M25,90 Q15,115 30,120" stroke="#c8a96e" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </svg>
+  <svg class="hero-cat" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="60" cy="100" rx="42" ry="55" fill="#c8a96e"/>
+    <ellipse cx="60" cy="65" rx="34" ry="34" fill="#c8a96e"/>
+    <polygon points="30,45 20,12 42,36" fill="#c8a96e"/>
+    <polygon points="90,45 100,12 78,36" fill="#c8a96e"/>
+    <circle cx="48" cy="62" r="5" fill="#0e0b08"/>
+    <circle cx="72" cy="62" r="5" fill="#0e0b08"/>
+    <circle cx="49.5" cy="60.5" r="1.5" fill="#fff"/>
+    <circle cx="73.5" cy="60.5" r="1.5" fill="#fff"/>
+    <ellipse cx="60" cy="72" rx="6" ry="4" fill="#c08070"/>
+    <path d="M52 78 Q60 85 68 78" stroke="#0e0b08" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <line x1="35" y1="66" x2="14" y2="61" stroke="#0e0b08" stroke-width="1.8"/>
+    <line x1="35" y1="71" x2="13" y2="71" stroke="#0e0b08" stroke-width="1.8"/>
+    <line x1="85" y1="66" x2="106" y2="61" stroke="#0e0b08" stroke-width="1.8"/>
+    <line x1="85" y1="71" x2="107" y2="71" stroke="#0e0b08" stroke-width="1.8"/>
+    <path d="M30,115 Q10,145 28,155" stroke="#c8a96e" stroke-width="10" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div class="logo-area">
+    <svg class="logo-paw" viewBox="0 0 60 60" fill="none">
+      <ellipse cx="30" cy="36" rx="18" ry="16" fill="#c8a96e"/>
+      <circle cx="30" cy="16" r="7" fill="#c8a96e"/>
+      <circle cx="13" cy="22" r="5" fill="#c8a96e"/>
+      <circle cx="47" cy="22" r="5" fill="#c8a96e"/>
+      <ellipse cx="30" cy="38" rx="10" ry="8" fill="#9c5f33" opacity="0.4"/>
+    </svg>
+    <div class="logo-title">HEY CAT</div>
+    <div class="logo-sub">Coffee Shop · Algiers</div>
+  </div>
+  <div class="hero-tagline">Where every sip is purrfect ✦</div>
+</div>
+
+<!-- ─── SEARCH (ORIGINAL) ─── -->
+<div class="search-wrap" style="padding-top:28px;">
+  <div class="search-inner">
+    <span class="search-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6f42" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </span>
+    <input type="text" class="search-input" placeholder="Search the menu…" id="searchInput" oninput="filterMenu(this.value)">
+  </div>
+</div>
+
+<!-- ─── NAV PILLS (ORIGINAL) ─── -->
+<div class="nav-pills" id="navPills">
+  <button class="pill active" onclick="showCategory('all', this)">🐾 All</button>
+  <button class="pill" onclick="showCategory('hot', this)">☕ Hot Drinks</button>
+  <button class="pill" onclick="showCategory('iced', this)">🧊 Iced Drinks</button>
+  <button class="pill" onclick="showCategory('desserts', this)">🍰 Desserts</button>
+  <button class="pill" onclick="showCategory('options', this)">➕ Options</button>
+  <button class="pill" onclick="showCategory('cats', this)">🐱 For Cats</button>
+</div>
+
+<!-- ─── STICKY MOBILE NAV (NEW — mobile only, hidden on desktop) ─── -->
+<div class="sticky-nav-wrap" id="stickyNav">
+  <div class="sticky-nav-inner" id="stickyNavInner">
+    <button class="sticky-pill active" data-target="popular">⭐ Popular</button>
+    <button class="sticky-pill" data-target="hot">☕ Hot</button>
+    <button class="sticky-pill" data-target="iced">🧊 Iced</button>
+    <button class="sticky-pill" data-target="desserts">🍰 Desserts</button>
+    <button class="sticky-pill" data-target="options">➕ Add-ons</button>
+    <button class="sticky-pill" data-target="cats">🐱 Cats</button>
+    <button class="sticky-pill" data-target="all">🐾 All</button>
+  </div>
+</div>
+
+<!-- ─── MAIN MENU (ORIGINAL STRUCTURE, ADD-TO-CART BUTTONS ADDED) ─── -->
+<div class="main">
+
+  <!-- ⭐ MOST POPULAR (NEW — uses existing items, same card style) -->
+  <div class="category popular-section" id="popular">
+    <div class="cat-header">
+      <div class="cat-icon">⭐</div>
+      <div class="cat-title">Most Popular</div>
+      <div class="cat-count">6 items</div>
+    </div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Fluffy Latte</div><div class="item-desc">Silky smooth milk & espresso</div></div><div class="item-price">650 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Fluffy Latte',650)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Catpuccino</div><div class="item-desc">Classic cappuccino with velvety foam</div></div><div class="item-price">650 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Catpuccino',650)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Iced Tiramisu Latte</div><div class="item-desc">Tiramisu-inspired iced coffee</div></div><div class="item-price">1200 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Iced Tiramisu Latte',1200)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Tiramisu</div><div class="item-desc">Classic Italian tiramisu</div></div><div class="item-price">850 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Tiramisu',850)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Meowtcha Latte</div><div class="item-desc">Premium matcha with steamed milk</div></div><div class="item-price">850 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Meowtcha Latte',850)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Chesse Cat Cake</div><div class="item-desc">Signature cream cheese cake</div></div><div class="item-price">850 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Chesse Cat Cake',850)">＋ Add to Cart</button></div>
+  </div>
+
+  <div class="divider"><span class="divider-paw">🐾</span></div>
+
+  <!-- HOT DRINKS -->
+  <div class="category" id="hot">
+    <div class="cat-header">
+      <div class="cat-icon">☕</div>
+      <div class="cat-title">Hot Drinks</div>
+      <div class="cat-count">9 items</div>
+    </div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Esspurresso</div><div class="item-desc">Rich & concentrated espresso shot</div></div><div class="item-price">400 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Esspurresso',400)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Fluffy Latte</div><div class="item-desc">Silky smooth milk & espresso</div></div><div class="item-price">650 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Fluffy Latte',650)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Catpuccino</div><div class="item-desc">Classic cappuccino with velvety foam</div></div><div class="item-price">650 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Catpuccino',650)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Meowchiato</div><div class="item-desc">Layered macchiato with warm milk</div></div><div class="item-price">650 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Meowchiato',650)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Hey Chocolate</div><div class="item-desc">Rich dark chocolate blend</div></div><div class="item-price">750 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Hey Chocolate',750)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Cream Cheese Chocolate</div><div class="item-desc">Chocolate with cream cheese topping</div></div><div class="item-price">850 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Cream Cheese Chocolate',850)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Meowtcha Latte</div><div class="item-desc">Premium matcha with steamed milk</div></div><div class="item-price">850 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Meowtcha Latte',850)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Affogato</div><div class="item-desc">Espresso poured over ice cream</div></div><div class="item-price">850 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Affogato',850)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Americano</div><div class="item-desc">Espresso with hot water</div></div><div class="item-price">550 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Americano',550)">＋ Add to Cart</button></div>
+  </div>
+
+  <div class="divider"><span class="divider-paw">🐾</span></div>
+
+  <!-- ICED DRINKS -->
+  <div class="category" id="iced">
+    <div class="cat-header">
+      <div class="cat-icon">🧊</div>
+      <div class="cat-title">Iced Drinks</div>
+      <div class="cat-count">8 items</div>
+    </div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Iced Tiramisu Meowtcha</div><div class="item-desc">Matcha meets tiramisu over ice</div></div><div class="item-price">1200 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Iced Tiramisu Meowtcha',1200)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Iced Tiramisu Latte</div><div class="item-desc">Tiramisu-inspired iced coffee</div></div><div class="item-price">1200 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Iced Tiramisu Latte',1200)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Iced Meowtcha</div><div class="item-desc">Refreshing iced matcha</div></div><div class="item-price">900 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Iced Meowtcha',900)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Iced Latte</div><div class="item-desc">Espresso with cold milk & ice</div></div><div class="item-price">700 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Iced Latte',700)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Iced Coffee</div><div class="item-desc">Chilled coffee over ice</div></div><div class="item-price">700 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Iced Coffee',700)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Ice Cream Thai Tea</div><div class="item-desc">Thai milk tea with ice cream scoop</div></div><div class="item-price">1000 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Ice Cream Thai Tea',1000)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Strawberry Acai</div><div class="item-desc">Tropical strawberry & acai blend</div></div><div class="item-price">850 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Strawberry Acai',850)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Cheese Boom Tea</div><div class="item-desc">Creamy cheese foam over tea</div></div><div class="item-price">850 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Cheese Boom Tea',850)">＋ Add to Cart</button></div>
+  </div>
+
+  <div class="divider"><span class="divider-paw">🐾</span></div>
+
+  <!-- DESSERTS -->
+  <div class="category" id="desserts">
+    <div class="cat-header">
+      <div class="cat-icon">🍰</div>
+      <div class="cat-title">Desserts</div>
+      <div class="cat-count">8 items</div>
+    </div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Tiramisu</div><div class="item-desc">Classic Italian tiramisu</div></div><div class="item-price">850 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Tiramisu',850)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">San Sebastian</div><div class="item-desc">Basque burnt cheesecake</div></div><div class="item-price">850 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('San Sebastian',850)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Fluffy Flan</div><div class="item-desc">Light & airy caramel flan</div></div><div class="item-price">750 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Fluffy Flan',750)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Chesse Cat Cake</div><div class="item-desc">Signature cream cheese cake</div></div><div class="item-price">850 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Chesse Cat Cake',850)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Brownies</div><div class="item-desc">Dense fudgy chocolate brownies</div></div><div class="item-price">800 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Brownies',800)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Trio Paw Biscuits</div><div class="item-desc">Three assorted paw-shaped biscuits</div></div><div class="item-price">650 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Trio Paw Biscuits',650)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Cake Of The Day</div><div class="item-desc">Ask our staff for today's selection</div></div><div class="item-price">700 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Cake Of The Day',700)">＋ Add to Cart</button></div>
+    <div class="item-card"><div class="item-left"><div class="item-name">Cookies</div><div class="item-desc">Fresh baked assorted cookies</div></div><div class="item-price">450 <span>DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Cookies',450)">＋ Add to Cart</button></div>
+    <div class="salted-note">🧂 Salted versions available — please check with our staff for availability.</div>
+  </div>
+
+  <div class="divider"><span class="divider-paw">🐾</span></div>
+
+  <!-- OPTIONS -->
+  <div class="category" id="options">
+    <div class="cat-header">
+      <div class="cat-icon">➕</div>
+      <div class="cat-title">Options & Add-ons</div>
+      <div class="cat-count">6 items</div>
+    </div>
+    <div class="options-grid">
+      <div class="option-card item-card"><div class="option-name">Vegan Milk</div><div class="option-price">400 <span style="font-family:'Jost';font-size:11px;color:var(--gold-dim)">DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Vegan Milk',400)">＋ Add</button></div>
+      <div class="option-card item-card"><div class="option-name">Syrop Arom</div><div class="option-price">200 <span style="font-family:'Jost';font-size:11px;color:var(--gold-dim)">DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Syrop Arom',200)">＋ Add</button></div>
+      <div class="option-card item-card"><div class="option-name">Pate Arom</div><div class="option-price">300 <span style="font-family:'Jost';font-size:11px;color:var(--gold-dim)">DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Pate Arom',300)">＋ Add</button></div>
+      <div class="option-card item-card"><div class="option-name">Cream Cheese</div><div class="option-price">250 <span style="font-family:'Jost';font-size:11px;color:var(--gold-dim)">DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Cream Cheese',250)">＋ Add</button></div>
+      <div class="option-card item-card"><div class="option-name">Ice Cream</div><div class="option-price">450 <span style="font-family:'Jost';font-size:11px;color:var(--gold-dim)">DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Ice Cream',450)">＋ Add</button></div>
+      <div class="option-card item-card"><div class="option-name">Water</div><div class="option-price">100 <span style="font-family:'Jost';font-size:11px;color:var(--gold-dim)">DA</span></div><button class="add-to-cart-btn" onclick="addToCart('Water',100)">＋ Add</button></div>
+    </div>
+  </div>
+
+  <div class="divider"><span class="divider-paw">🐾</span></div>
+
+  <!-- FOR CATS -->
+  <div class="category" id="cats">
+    <div class="cat-header">
+      <div class="cat-icon">🐱</div>
+      <div class="cat-title">For Cats</div>
+    </div>
+    <div class="for-cats-card">
+      <span class="for-cats-emoji">🐾</span>
+      <div class="for-cats-title">Special Cat Menu</div>
+      <div class="for-cats-text">We care about our furry guests too!<br>Please check with our staff for<br>availability of cat-friendly treats.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── FOOTER (ORIGINAL) ─── -->
+<div class="footer">
+  <div class="footer-logo">HEY CAT 🐾</div>
+  <div class="footer-text">
+    Coffee Shop · Algiers, Algeria<br>
+    📱 <a href="https://wa.me/213555152254" style="color:var(--gold-dim);text-decoration:none;">0555 152 254</a><br>
+    <a href="https://www.instagram.com/heycat.dz" style="color:var(--gold-dim);text-decoration:none;">@heycat.dz</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     NEW ORDERING SYSTEM UI ELEMENTS
+════════════════════════════════════════════ -->
+
+<!-- Floating Cart Button -->
+<div class="cart-float" id="cartFloat">
+  <button class="cart-fab" id="cartFab" onclick="openCart()">
+    <span class="cart-fab-icon">🛒</span>
+    <div class="cart-fab-info">
+      <span class="cart-fab-count" id="cartFabCount">0 items</span>
+      <span class="cart-fab-total" id="cartFabTotal">0 DA</span>
+    </div>
+  </button>
+</div>
+
+<!-- Cart Drawer -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-handle"></div>
+  <div class="cart-head">
+    <div class="cart-head-title">🛒 Your Order</div>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">
+      <span class="cart-empty-icon">🐾</span>
+      Your cart is empty.<br>Add something delicious!
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount" id="cartTotal">0 DA</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="openCheckout()" disabled>
+      🐱 Proceed to Order
+    </button>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box" id="modalBox">
+    <div id="modalContent">
+      <div class="modal-title">Confirm Your Order 🐾</div>
+      <div class="modal-subtitle">Enter your table number to place the order.</div>
+
+      <div class="form-group">
+        <label class="form-label">Table Number *</label>
+        <input type="number" class="form-input" id="tableInput" placeholder="e.g. 3" min="1" max="99">
+      </div>
+
+      <div class="order-summary-box">
+        <div class="order-summary-title">Order Summary</div>
+        <div id="modalSummaryItems"></div>
+        <div class="order-summary-total">
+          <span class="order-summary-total-label">Total</span>
+          <span class="order-summary-total-val" id="modalSummaryTotal">0 DA</span>
+        </div>
+      </div>
+
+      <div class="firebase-error" id="firebaseError">⚠️ Could not save order. Check your Supabase config and try again.</div>
+
+      <div class="modal-actions">
+        <button class="modal-cancel" onclick="closeCheckout()">Cancel</button>
+        <button class="modal-confirm" id="confirmBtn" onclick="confirmOrder()">Place Order ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════ -->
+<!-- Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  /* ══════════════════════════════════════════════════════
+     SUPABASE CONFIG
+     Replace the two values below with your own project:
+       SUPABASE_URL  → Settings > API > Project URL
+       SUPABASE_KEY  → Settings > API > anon/public key
+  ══════════════════════════════════════════════════════ */
+  const SUPABASE_URL = 'https://kwoiqijunelwuvinayfs.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3b2lxaWp1bmVsd3V2aW5heWZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA4Mjg1NjgsImV4cCI6MjA5NjQwNDU2OH0.pH3ehOuPkp2gniNORn-XXRGubx_QzMoUGKFsuxuXJ7s';
+
+  let _supabase = null;
+  try {
+    _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  } catch(e) {
+    console.warn('Supabase init failed:', e);
+  }
+
+  window._saveOrderToSupabase = async function(orderData) {
+    if (!_supabase) throw new Error('Supabase not initialized');
+    const { data, error } = await _supabase
+      .from('orders')
+      .insert([{
+        order_id:     orderData.orderId,
+        table_number: orderData.tableNumber,
+        items:        orderData.items,
+        total_price:  orderData.totalPrice,
+        status:       'pending',
+        created_at:   new Date().toISOString()
+      }])
+      .select()
+      .single();
+    if (error) throw error;
+    return data.order_id;
+  };
+</script>
+
+<script>
+  /* ─── CART STATE ─── */
+  let cart = {}; // { name: { price, qty } }
+
+  function cartTotal() {
+    return Object.values(cart).reduce((s, i) => s + i.price * i.qty, 0);
+  }
+
+  function cartCount() {
+    return Object.values(cart).reduce((s, i) => s + i.qty, 0);
+  }
+
+  /* ─── ADD TO CART ─── */
+  function addToCart(name, price) {
+    if (cart[name]) {
+      cart[name].qty++;
+    } else {
+      cart[name] = { price, qty: 1 };
+    }
+    updateCartUI();
+    updateFloatingCart();
+    showToast(`🐾 ${name} added!`);
+
+    // Visual feedback on button — pop + text change
+    const btns = document.querySelectorAll('.add-to-cart-btn');
+    btns.forEach(b => {
+      if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(`'${name}'`)) {
+        b.textContent = '✓ Added';
+        b.classList.add('added');
+        b.classList.remove('pop');
+        // Trigger reflow for re-animation
+        void b.offsetWidth;
+        b.classList.add('pop');
+        setTimeout(() => {
+          b.textContent = '＋ Add to Cart';
+          b.classList.remove('added', 'pop');
+        }, 1200);
+      }
+    });
+  }
+
+  /* ─── CHANGE QTY ─── */
+  function changeQty(name, delta) {
+    if (!cart[name]) return;
+    cart[name].qty += delta;
+    if (cart[name].qty <= 0) delete cart[name];
+    updateCartUI();
+    updateFloatingCart();
+  }
+
+  /* ─── UPDATE CART DRAWER ─── */
+  function updateCartUI() {
+    const body = document.getElementById('cartBody');
+    const totalEl = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const keys = Object.keys(cart);
+
+    totalEl.textContent = cartTotal().toLocaleString() + ' DA';
+    checkoutBtn.disabled = keys.length === 0;
+
+    if (keys.length === 0) {
+      body.innerHTML = `<div class="cart-empty"><span class="cart-empty-icon">🐾</span>Your cart is empty.<br>Add something delicious!</div>`;
+      return;
+    }
+
+    body.innerHTML = keys.map(name => `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${name}</div>
+          <div class="cart-item-unit">${cart[name].price.toLocaleString()} DA each</div>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="changeQty('${name.replace(/'/g,"\\'")}', -1)">−</button>
+          <span class="qty-num">${cart[name].qty}</span>
+          <button class="qty-btn" onclick="changeQty('${name.replace(/'/g,"\\'")}', 1)">+</button>
+        </div>
+        <div class="cart-item-price">${(cart[name].price * cart[name].qty).toLocaleString()} DA</div>
+      </div>
+    `).join('');
+  }
+
+  /* ─── UPDATE FLOATING BUTTON ─── */
+  function updateFloatingCart() {
+    const floatEl = document.getElementById('cartFloat');
+    const fabEl = document.getElementById('cartFab');
+    const countEl = document.getElementById('cartFabCount');
+    const totalEl = document.getElementById('cartFabTotal');
+    const count = cartCount();
+
+    countEl.textContent = count + (count === 1 ? ' item' : ' items');
+    totalEl.textContent = cartTotal().toLocaleString() + ' DA';
+
+    if (count > 0) {
+      floatEl.classList.add('visible');
+      fabEl.classList.add('bounce');
+      setTimeout(() => fabEl.classList.remove('bounce'), 400);
+    } else {
+      floatEl.classList.remove('visible');
+    }
+  }
+
+  /* ─── CART OPEN / CLOSE ─── */
+  function openCart() {
+    document.getElementById('cartOverlay').classList.add('open');
+    document.getElementById('cartDrawer').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ─── CHECKOUT OPEN ─── */
+  function openCheckout() {
+    closeCart();
+    // Build summary
+    const items = Object.keys(cart);
+    const summaryEl = document.getElementById('modalSummaryItems');
+    summaryEl.innerHTML = items.map(name => `
+      <div class="order-summary-item">
+        <span class="order-summary-item-name">${name} <span class="order-summary-item-qty">×${cart[name].qty}</span></span>
+        <span class="order-summary-item-price">${(cart[name].price * cart[name].qty).toLocaleString()} DA</span>
+      </div>
+    `).join('');
+    document.getElementById('modalSummaryTotal').textContent = cartTotal().toLocaleString() + ' DA';
+    document.getElementById('tableInput').value = '';
+    document.getElementById('firebaseError').style.display = 'none';
+
+    // Show checkout form
+    document.getElementById('modalContent').innerHTML = document.getElementById('modalContent').innerHTML;
+    rebuildModal();
+    document.getElementById('checkoutModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function rebuildModal() {
+    const box = document.getElementById('modalBox');
+    const items = Object.keys(cart);
+    const summaryRows = items.map(name => `
+      <div class="order-summary-item">
+        <span class="order-summary-item-name">${name} <span class="order-summary-item-qty">×${cart[name].qty}</span></span>
+        <span class="order-summary-item-price">${(cart[name].price * cart[name].qty).toLocaleString()} DA</span>
+      </div>
+    `).join('');
+
+    box.innerHTML = `
+      <div id="modalContent">
+        <div class="modal-title">Confirm Your Order 🐾</div>
+        <div class="modal-subtitle">Enter your table number to place the order.</div>
+        <div class="form-group">
+          <label class="form-label">Table Number *</label>
+          <input type="number" class="form-input" id="tableInput" placeholder="e.g. 3" min="1" max="99">
+        </div>
+        <div class="order-summary-box">
+          <div class="order-summary-title">Order Summary</div>
+          ${summaryRows}
+          <div class="order-summary-total">
+            <span class="order-summary-total-label">Total</span>
+            <span class="order-summary-total-val">${cartTotal().toLocaleString()} DA</span>
+          </div>
+        </div>
+        <div class="firebase-error" id="firebaseError">⚠️ Could not save order. Check your Supabase config and try again.</div>
+        <div class="modal-actions">
+          <button class="modal-cancel" onclick="closeCheckout()">Cancel</button>
+          <button class="modal-confirm" id="confirmBtn" onclick="confirmOrder()">Place Order ✓</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function closeCheckout() {
+    document.getElementById('checkoutModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ─── CONFIRM ORDER ─── */
+  async function confirmOrder() {
+    const tableInput = document.getElementById('tableInput');
+    const tableNum = parseInt(tableInput.value);
+    if (!tableNum || tableNum < 1) {
+      tableInput.focus();
+      tableInput.style.borderColor = '#e07070';
+      setTimeout(() => tableInput.style.borderColor = '', 1500);
+      return;
+    }
+
+    const confirmBtn = document.getElementById('confirmBtn');
+    const errorEl   = document.getElementById('firebaseError');
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = 'Saving…';
+    errorEl.style.display = 'none';
+
+    // Build order object
+    const orderId = 'HC-' + Date.now().toString(36).toUpperCase();
+    const items = Object.keys(cart).map(name => ({
+      name,
+      price: cart[name].price,
+      qty: cart[name].qty,
+      subtotal: cart[name].price * cart[name].qty
+    }));
+
+    const orderData = {
+      orderId,
+      tableNumber: tableNum,
+      items,
+      totalPrice: cartTotal(),
+      status: 'pending',
+      createdAt: new Date().toISOString()
+    };
+
+    // Save to Supabase
+    try {
+      if (window._saveOrderToSupabase) {
+        await window._saveOrderToSupabase(orderData);
+      } else {
+        throw new Error('Supabase not ready');
+      }
+    } catch(e) {
+      console.error('Supabase save failed:', e);
+      errorEl.textContent = '⚠️ Could not save order. Check your Supabase config and try again.';
+      errorEl.style.display = 'block';
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'Place Order ✓';
+      return; // stop — don't show success if save failed
+    }
+
+    // Show success only after confirmed save
+    showSuccess(tableNum, orderId, items);
+    cart = {};
+    updateCartUI();
+    updateFloatingCart();
+  }
+
+  function showSuccess(tableNum, orderId, items) {
+    const box = document.getElementById('modalBox');
+    box.innerHTML = `
+      <div class="success-box">
+        <span class="success-icon">🐱</span>
+        <div class="success-title">Order Placed!</div>
+        <div class="success-text">
+          Your order has been received.<br>
+          Our staff will bring it to <strong style="color:var(--gold)">Table ${tableNum}</strong>.<br>
+          Thank you for visiting HEY CAT! 🐾
+        </div>
+        <div class="success-order-id">Order ID: <strong>${orderId}</strong></div>
+        <button class="success-close" onclick="closeCheckout()">Close ✓</button>
+      </div>
+    `;
+  }
+
+  /* ─── TOAST ─── */
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  /* ─── CATEGORY FILTER (click = show only that category) ─── */
+  const ALL_CATEGORY_IDS = ['popular', 'hot', 'iced', 'desserts', 'options', 'cats'];
+
+  function showCategory(id, clickedBtn) {
+    const categories = document.querySelectorAll('.category');
+    const dividers   = document.querySelectorAll('.divider');
+
+    if (id === 'all') {
+      // Show everything
+      categories.forEach(c => c.style.display = '');
+      dividers.forEach(d => d.style.display = '');
+    } else {
+      // Hide all, show only the selected one
+      categories.forEach(c => {
+        c.style.display = (c.id === id) ? '' : 'none';
+      });
+      dividers.forEach(d => d.style.display = 'none');
+    }
+
+    // Scroll to top of menu
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Update desktop pills active state
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    if (clickedBtn) clickedBtn.classList.add('active');
+
+    // Update mobile sticky pills active state
+    document.querySelectorAll('.sticky-pill').forEach(p => {
+      p.classList.toggle('active', p.dataset.target === id);
+    });
+  }
+
+  /* ─── MOBILE STICKY NAV — click handler ─── */
+  document.querySelectorAll('.sticky-pill').forEach(pill => {
+    pill.addEventListener('click', function() {
+      const target = this.dataset.target;
+      showCategory(target, null);
+      // Update sticky pill active state
+      document.querySelectorAll('.sticky-pill').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  /* ─── SEARCH — works across visible categories ─── */
+  function filterMenu(query) {
+    query = query.toLowerCase().trim();
+
+    if (!query) {
+      // Restore whatever category filter was active
+      const activePill = document.querySelector('.pill.active, .sticky-pill.active');
+      const activeId = activePill ? activePill.dataset.target || 'all' : 'all';
+      showCategory(activeId, activePill);
+      return;
+    }
+
+    // When searching, show all categories first, then filter items
+    document.querySelectorAll('.category').forEach(cat => cat.style.display = '');
+    document.querySelectorAll('.divider').forEach(d => d.style.display = '');
+
+    document.querySelectorAll('.category').forEach(cat => {
+      const catTitle = (cat.querySelector('.cat-title') || {}).textContent || '';
+      const catMatch = catTitle.toLowerCase().includes(query);
+      const items = cat.querySelectorAll('.item-card, .option-card');
+      let visible = 0;
+      items.forEach(item => {
+        const name = (item.querySelector('.item-name, .option-name') || {}).textContent || '';
+        const desc = (item.querySelector('.item-desc') || {}).textContent || '';
+        const match = (name + ' ' + desc).toLowerCase().includes(query) || catMatch;
+        item.classList.toggle('hidden-item', !match);
+        if (match) visible++;
+      });
+      cat.style.display = (visible === 0 && !catMatch) ? 'none' : '';
+    });
+  }
+
+  /* ── SWIPE-TO-CLOSE cart drawer ── */
+  (function() {
+    const drawer = document.getElementById('cartDrawer');
+    let startY = 0, currentY = 0, isDragging = false;
+
+    drawer.addEventListener('touchstart', (e) => {
+      if (e.target.closest('.cart-body')) return; // allow scroll inside body
+      startY = e.touches[0].clientY;
+      isDragging = true;
+    }, { passive: true });
+
+    drawer.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      currentY = e.touches[0].clientY;
+      const diff = currentY - startY;
+      if (diff > 0) {
+        drawer.style.transform = `translateY(${diff}px)`;
+      }
+    }, { passive: true });
+
+    drawer.addEventListener('touchend', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      const diff = currentY - startY;
+      if (diff > 100) {
+        closeCart();
+      }
+      drawer.style.transform = '';
+    });
+  })();
+
+  /* ── SWIPE-TO-CLOSE checkout modal ── */
+  (function() {
+    const box = document.getElementById('modalBox');
+    let startY = 0, isDragging = false;
+
+    if (box) {
+      box.addEventListener('touchstart', (e) => {
+        startY = e.touches[0].clientY;
+        isDragging = true;
+      }, { passive: true });
+
+      box.addEventListener('touchend', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        const diff = e.changedTouches[0].clientY - startY;
+        if (diff > 120) closeCheckout();
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
